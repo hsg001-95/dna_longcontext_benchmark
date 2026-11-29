@@ -1,0 +1,21 @@
+# Benchmarking: Peak GPU Memory and Throughput Scaling
+bench_name: "scaling_benchmark"
+
+# Target sequence lengths up to 131k bp
+sequence_lengths:
+  - 1024
+  - 4096
+  - 8192
+  - 16384
+  - 32768
+  - 65536
+  - 131072
+
+# Benchmarking settings
+batch_size: 1
+num_warmup_iterations: 5
+num_benchmark_iterations: 15
+device: "cuda" # Automatically falls back to cpu if unavailable
+precision: "fp16"
+
+output_file: "results/bench.csv"

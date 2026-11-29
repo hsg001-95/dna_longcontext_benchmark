@@ -1,0 +1,5 @@
+torch>=2.1.0
+transformers==4.57.6
+gradio>=4.44.0
+pandas>=2.0.0
+pyarrow>=14.0.0

@@ -1,0 +1,24 @@
+# Tier 1 Benchmark: Histone Markers (H3K4me3)
+task_name: "histone_markers"
+dataset_name: "InstaDeepAI/nucleotide_transformer_downstream_tasks"
+dataset_config: "H3K4me3"
+task_type: "classification"
+num_labels: 2
+metric: "auroc"
+
+effective_batch_size: 32
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 4
+max_steps: 1500
+eval_steps: 150
+save_steps: 500
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_seq_length: 1024
+
+learning_rates:
+  caduceus: 5.0e-4
+  hyenadna: 5.0e-4
+  nucleotide_transformer: 5.0e-5
+
+mode: "full"

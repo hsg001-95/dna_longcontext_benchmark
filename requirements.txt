@@ -1,0 +1,30 @@
+# Pinned requirements for DNA Long-Context Benchmark
+# PyTorch and Torchvision should match the CUDA driver of the host (e.g. cu121 / cu118)
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Hugging Face Core
+transformers>=4.38.0
+datasets>=2.16.0
+accelerate>=0.27.0
+peft>=0.9.0
+huggingface_hub>=0.20.0
+
+# Evaluation, Scientific, and Data
+scikit-learn>=1.3.0
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.11.0
+pyarrow>=14.0.0
+fastparquet>=2023.10.0
+
+# Experiment Tracking & Visualization
+wandb>=0.16.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+pyyaml>=6.0
+
+# Interactive Demo & Testing
+gradio>=4.20.0
+pytest>=7.4.0
+tqdm>=4.66.0

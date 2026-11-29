@@ -1,0 +1,21 @@
+# Tier 2 Benchmark: Long-Range Variant Effect Prediction (VEP)
+task_name: "vep_eqtl"
+task_type: "regression" # Expression log-fold change / effect size
+num_labels: 1
+metric: "spearman_rho"
+
+# Context lengths to test: up to 131k bases
+context_window_sizes: [1024, 4096, 16384, 32768, 131072]
+flank_sizes: [512, 2048, 8192, 16384, 65536]
+
+# Mode: frozen embeddings + linear probe or delta log-odds scoring
+mode: "linear_probe"
+effective_batch_size: 16
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+max_steps: 1000
+
+learning_rates:
+  caduceus: 1.0e-3
+  hyenadna: 1.0e-3
+  nucleotide_transformer: 1.0e-4

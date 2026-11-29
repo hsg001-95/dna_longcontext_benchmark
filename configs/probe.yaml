@@ -1,0 +1,27 @@
+# Tier 3 Benchmark: Synthetic Long-Distance Motif Probe
+task_name: "synthetic_probe"
+task_type: "classification"
+num_labels: 2
+metric: "accuracy"
+
+# Background sequence length and distance between planted motifs
+sequence_length: 131072
+distances: [100, 1000, 10000, 50000, 100000] # d: distance in base pairs
+num_samples_per_distance: 1000
+
+# Motifs (e.g. TATA box variant and reporter motif)
+planted_motif: "TATAAA"
+target_reporter: "GCGCGC"
+noise_reporter: "ATATAT"
+
+# Training parameters
+effective_batch_size: 16
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+max_steps: 800
+eval_steps: 100
+
+learning_rates:
+  caduceus: 5.0e-4
+  hyenadna: 5.0e-4
+  nucleotide_transformer: 5.0e-5
